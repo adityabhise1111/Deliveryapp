@@ -1,10 +1,11 @@
 import { createContext, useEffect, } from 'react'
 import type { ReactNode } from 'react'
 import { io, Socket } from 'socket.io-client';
+import { BASE_URL } from '../config/api';
 
 export const SocketContext = createContext<any>(null);
 
-const socket: Socket = io(`${import.meta.env.VITE_BASE_URL}`); // replace with your server URL
+const socket: Socket = io(BASE_URL); // replace with your server URL
 interface SocketContextProviderProps {
     children: ReactNode;
 }

@@ -2,6 +2,7 @@ import React, { useContext, useEffect } from 'react'
 import { CaptainDataContext } from '../context/CaptainContext'
 import { useNavigate } from 'react-router-dom'
 import axios, { type AxiosResponse } from 'axios'
+import { BASE_URL } from '../config/api'
 
 
 const CaptainProtectWrapper = ({ children }: { children: React.ReactNode }) => {
@@ -23,7 +24,7 @@ const CaptainProtectWrapper = ({ children }: { children: React.ReactNode }) => {
 
     const captainAuthCheck = async (): Promise<void> => {
         try {
-            const response: AxiosResponse = await axios.get(`${import.meta.env.VITE_BASE_URL}/captains/profile`, {
+            const response: AxiosResponse = await axios.get(`${BASE_URL}/captains/profile`, {
                 headers: { Authorization: `Bearer ${token}` },
             });
             if(response.status === 200){

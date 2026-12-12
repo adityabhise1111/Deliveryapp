@@ -2,6 +2,7 @@ import type { Server as HttpServer } from "http";
 import { Server, Socket } from 'socket.io';
 import userModel from "../model/user.model";
 import captainModel from "../model/captain.model";
+import { corsOriginValidator } from "../config/cors";
 
 let io: Server | null = null;
 
@@ -9,8 +10,9 @@ export async function initializeSocket(server: HttpServer) {
     //initialization code here
     io = new Server(server, {
         cors: {
-            origin: process.env.FRONT_END_URL,
-            methods: ["GET", "POST"]
+            origin: corsOriginValidator,
+            methods: ["GET", "POST"],
+            credentials: true
         }
     })
 

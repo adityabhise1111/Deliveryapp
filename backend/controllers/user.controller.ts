@@ -4,6 +4,7 @@ import { createUser } from "../services/user.service";
 import bcrypt from "bcrypt";
 import userModel from "../model/user.model";
 import blacklistTokenModel from "../model/blacklistToken.model";
+import { getAuthCookieOptions } from "../config/cors";
 
 
 
@@ -108,7 +109,7 @@ export async function loginUser(req: Request, res: Response, next: NextFunction)
             return;
         }
         const token = user.generateAuthToken();
-        res.cookie("token", token);
+        res.cookie("token", token, getAuthCookieOptions());
         res.status(200).json({ token, user });
         return;
 
@@ -139,7 +140,7 @@ export async function logoutUser(req: Request, res: Response): Promise<void> {
         await blacklistTokenModel.create({ token });
     }
 
-    res.clearCookie("token");
+    res.clearCookie("token", getAuthCookieOptions());
     res.status(200).json({ message: "Logged out successfully" });
     return;
 }

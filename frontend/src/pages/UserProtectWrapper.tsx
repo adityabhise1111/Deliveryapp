@@ -2,6 +2,7 @@ import React, { useContext, useEffect } from 'react'
 import { UserDataContext } from '../context/UserContext'
 import { useNavigate } from 'react-router-dom'
 import axios, {type AxiosResponse} from 'axios'
+import { BASE_URL } from '../config/api'
  
 
 const UserProtectWrapper = ({children}: {children: React.ReactNode}) => {
@@ -22,7 +23,7 @@ const UserProtectWrapper = ({children}: {children: React.ReactNode}) => {
     }, [token, navigate]);
     const userAuthCheck = async (): Promise<void> => {
         try {
-            const response: AxiosResponse = await axios.get(`${import.meta.env.VITE_BASE_URL}/users/profile`, {
+            const response: AxiosResponse = await axios.get(`${BASE_URL}/users/profile`, {
                 headers: { Authorization: `Bearer ${token}` },
             });
             if(response.status === 200){

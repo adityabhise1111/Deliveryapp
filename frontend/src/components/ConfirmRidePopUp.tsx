@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import travis_kalanick from '../assets/travis_kalanick.jpeg'
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import { BASE_URL } from '../config/api';
 
 interface Ride {
     _id: string;
@@ -49,7 +50,7 @@ const ConfirmRidePopUp: React.FC<ConfirmRidePopUpProps> = (props) => {
 
         try {
             console.log('[ConfirmRidePopUp] Starting ride with:', { rideId: props.ride?._id, otp });
-            const response = await axios.get<StartRideResponse>(`${import.meta.env.VITE_BASE_URL}/rides/start-ride`, {
+            const response = await axios.get<StartRideResponse>(`${BASE_URL}/rides/start-ride`, {
                 params: {
                     rideId: props.ride?._id,
                     otp: otp,

@@ -11,6 +11,7 @@ import { CaptainDataContext } from '../context/CaptainContext'
 import { SocketContext } from '../context/SocketContext'
 import axios from 'axios'
 import LiveMap from '../components/LiveMap'
+import { BASE_URL } from '../config/api'
 
 interface Ride {
   _id: string;
@@ -114,7 +115,7 @@ const CaptainHome: React.FC = () => {
     try {
       console.log("rideId", ride?._id);
       console.log("captainId", captain?.user?._id);
-      const response = await axios.post(`${import.meta.env.VITE_BASE_URL}/rides/confirm`, {
+      const response = await axios.post(`${BASE_URL}/rides/confirm`, {
         rideId: ride?._id,
         captainId: captain?.user._id,
 

@@ -4,6 +4,7 @@ import bcrypt from "bcrypt";
 import blacklistTokenModel from "../model/blacklistToken.model";
 import captainModel from "../model/captain.model";
 import { createCaptain } from "../services/captain.service";
+import { getAuthCookieOptions } from "../config/cors";
 
 
 export async function registerCaptain(req: Request, res: Response, next: NextFunction): Promise<void> {
@@ -91,7 +92,7 @@ export async function loginCaptain(req: Request, res: Response, next: NextFuncti
             return;
         }
         const token = captain.generateAuthToken();
-        res.cookie("token", token);
+        res.cookie("token", token, getAuthCookieOptions());
         console.log("Login successful for:", email);
         res.status(200).json({ token, captain });
         return;
@@ -121,7 +122,7 @@ export async function logoutCaptain(req: Request, res: Response): Promise<void> 
         await blacklistTokenModel.create({ token });
     }
 
-    res.clearCookie("token");
+    res.clearCookie("token", getAuthCookieOptions());
     res.status(200).json({ message: "Logged out successfully" });
     return;
 }

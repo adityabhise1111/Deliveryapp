@@ -3,6 +3,7 @@ import React, { useEffect, useContext } from 'react'
 import { useNavigate } from 'react-router-dom';
 import { UserDataContext } from '../context/UserContext';
 import type { UserContextType } from '../context/UserContext' // Add 'type' keyword
+import { BASE_URL } from '../config/api';
 
 const UserLogout: React.FC = () => {
     console.log('[UserLogout] component rendered');
@@ -10,7 +11,7 @@ const UserLogout: React.FC = () => {
     const navigate = useNavigate();
     const context = useContext < UserContextType | undefined>(UserDataContext);
     const setUser = context?.setUser;
-    const baseUrl = (import.meta.env.VITE_BASE_URL ?? '') as string;
+    const baseUrl = BASE_URL;
     const token: string | null = localStorage.getItem('token');
 
     useEffect(() => {

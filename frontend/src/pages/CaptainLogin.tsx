@@ -2,6 +2,7 @@ import React, { useContext, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { CaptainDataContext } from '../context/CaptainContext';
 import axios, { type AxiosResponse } from 'axios';
+import { BASE_URL } from '../config/api';
 
 interface CaptainLoginData {
     email: string;
@@ -30,7 +31,7 @@ const CaptainLogin: React.FC = () => {
         console.log('[CaptainLogin] Attempting login with:', { email, passwordLength: password.length });
 
         try {
-            const response: AxiosResponse = await axios.post(`${import.meta.env.VITE_BASE_URL}/captains/login`, loginData);
+            const response: AxiosResponse = await axios.post(`${BASE_URL}/captains/login`, loginData);
 
             console.log('[CaptainLogin] Login response:', response.status, response.data);
 

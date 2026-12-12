@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { CaptainDataContext } from '../context/CaptainContext';
 import { useNavigate } from 'react-router-dom';
 import axios, { type AxiosResponse } from 'axios';
+import { BASE_URL } from '../config/api';
 
 
 
@@ -72,14 +73,14 @@ const CaptainSignUp: React.FC = () => {
 
     console.log("New Captain Data:", newCaptainData);
 
-    const response: AxiosResponse = await axios.post(`${import.meta.env.VITE_BASE_URL}/captains/register`, newCaptainData);
+    const response: AxiosResponse = await axios.post(`${BASE_URL}/captains/register`, newCaptainData);
 
     if (response.status === 201) {
       const data = response.data;
       setCaptain(data.captain);
       localStorage.setItem('token', data.token);
 
-      navigate('/home');
+      navigate('/captain-home');
     }
 
     setCaptainData(newCaptainData);

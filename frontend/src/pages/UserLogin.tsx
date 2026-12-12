@@ -2,6 +2,7 @@ import axios from 'axios';
 import React, { useContext, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { UserDataContext } from '../context/UserContext';
+import { BASE_URL } from '../config/api';
 
 interface UserLoginData {
     email: string;
@@ -30,7 +31,7 @@ const UserLogin: React.FC = () => {
         };
 
         try {
-            const response = await axios.post(`${import.meta.env.VITE_BASE_URL}/users/login`, loginData);
+            const response = await axios.post(`${BASE_URL}/users/login`, loginData);
 
             if (response.status === 200) {
                 const data = response.data;

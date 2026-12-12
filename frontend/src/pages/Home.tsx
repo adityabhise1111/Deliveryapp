@@ -14,6 +14,7 @@ import { SocketContext } from '../context/SocketContext'
 import { UserDataContext } from '../context/UserContext'
 import { useNavigate } from 'react-router-dom'
 import { type IRide as Ride } from '../components/WaitingForDriver';
+import { BASE_URL } from '../config/api';
 
 export interface Fares {
   auto: number;
@@ -170,9 +171,8 @@ const Home: React.FC = () => {
         setPickupSuggestions([]);
         return;
       }
-      const url = import.meta.env.VITE_API_URL || 'http://localhost:4000';
       try {
-        const response = await axios.get(`${url}/maps/get-suggestions?input=${encodeURIComponent(pickup)}`,
+        const response = await axios.get(`${BASE_URL}/maps/get-suggestions?input=${encodeURIComponent(pickup)}`,
           {
             headers: {
               'Authorization': `Bearer ${localStorage.getItem('token')}`,
@@ -197,9 +197,8 @@ const Home: React.FC = () => {
         setDestinationSuggestions([]);
         return;
       }
-      const url = import.meta.env.VITE_API_URL || 'http://localhost:4000';
       try {
-        const response = await axios.get(`${url}/maps/get-suggestions?input=${encodeURIComponent(destination)}`,
+        const response = await axios.get(`${BASE_URL}/maps/get-suggestions?input=${encodeURIComponent(destination)}`,
           {
             headers: {
               'Authorization': `Bearer ${localStorage.getItem('token')}`,
@@ -229,7 +228,7 @@ const Home: React.FC = () => {
 
     try {
       const response = await axios.get<FaresResponse>(
-        `${import.meta.env.VITE_API_URL || 'http://localhost:4000'}/rides/get-fares?pickup=${encodeURIComponent(pickup)}&destination=${encodeURIComponent(destination)}`,
+        `${BASE_URL}/rides/get-fares?pickup=${encodeURIComponent(pickup)}&destination=${encodeURIComponent(destination)}`,
         {
           headers: {
             'Authorization': `Bearer ${localStorage.getItem('token')}`
@@ -256,7 +255,7 @@ const Home: React.FC = () => {
   const createRide = async (vehicleType: string) => {
     try {
       const response = await axios.post(
-        `${import.meta.env.VITE_API_URL || 'http://localhost:4000'}/rides/create`,
+        `${BASE_URL}/rides/create`,
         {
           pickup,
           destination,

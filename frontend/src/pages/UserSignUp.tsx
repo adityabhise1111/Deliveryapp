@@ -2,6 +2,7 @@ import axios, { type AxiosResponse } from 'axios';
 import React, { useContext, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { UserDataContext } from '../context/UserContext';
+import { BASE_URL } from '../config/api';
 
 
 interface UserData {
@@ -46,12 +47,14 @@ const UserSignUp: React.FC = () => {
       password,
     };
 
-    const response: AxiosResponse = await axios.post(`${import.meta.env.VITE_BASE_URL}/users/register`, newUserData);
+    const response: AxiosResponse = await axios.post(`${BASE_URL}/users/register`, newUserData);
     if (response.status === 201) {
       const data = response.data;
 
       setUser(data.user);
-
+      if (data.token) {
+        localStorage.setItem('token', data.token);
+      }
 
       navigate('/home');
     }

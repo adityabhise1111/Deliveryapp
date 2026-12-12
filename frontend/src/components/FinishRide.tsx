@@ -1,5 +1,6 @@
 import axios from "axios";
 import { useNavigate } from 'react-router-dom';
+import { BASE_URL } from "../config/api";
 export interface IUser {
     _id: string;
     email: string;
@@ -33,12 +34,12 @@ const FinishRide: React.FC<FinishRide> = (props) => {
         // Logic to finish the ride can be added here
         try {
             const response = await axios.post(
-                `${import.meta.env.VITE_BASE_URL} /rides/end - ride`, {
+                `${BASE_URL}/rides/end-ride`, {
                 rideId: props.rideData?._id,
                 captain: props.rideData?.captain
             }, {
                 headers: {
-                    Authorization: `Bearer ${localStorage.getItem('token')} `
+                    Authorization: `Bearer ${localStorage.getItem('token')}`
                 }
             }
 

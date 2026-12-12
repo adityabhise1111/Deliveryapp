@@ -1,7 +1,9 @@
-import express, { Application, Request, Response } from 'express'
+import express, { Request, Response } from 'express'
 import dotenv from 'dotenv'
+import mongoose from 'mongoose';
 import { connectToDB } from './db/db.js';
 import cors from 'cors';
+import { corsOptions } from './config/cors';
 import userRoutes from './routes/user.route';
 import captainRoutes from './routes/captain.routes';
 import mapRoutes from './routes/maps.routes';
@@ -20,10 +22,7 @@ connectToDB();
 
 const app = express()
 
-app.use(cors({
-    origin: process.env.FRONT_END_URL,
-    credentials: true
-}));
+app.use(cors(corsOptions));
 
 
 app.use(express.json());
@@ -41,6 +40,22 @@ app.use('/rides', ridesRoutes);
 
 app.get('/', (req: Request, res: Response) => {
     res.send("hellow");
+})
+
+app.get('/health', (req: Request, res: Response) => {
+    const dbStates: Record<number, string> = {
+        0: 'disconnected',
+        1: 'connected',
+        2: 'connecting',
+        3: 'disconnecting',
+    };
+    const state = mongoose.connection.readyState;
+    const isHealthy = state === 1 || state === 2;
+    res.status(isHealthy ? 200 : 503).json({
+        status: isHealthy ? 'ok' : 'degraded',
+        database: dbStates[state] || 'unknown',
+        timestamp: new Date().toISOString(),
+    });
 })
 
 

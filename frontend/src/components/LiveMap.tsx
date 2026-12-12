@@ -2,6 +2,8 @@ import { MapContainer, TileLayer, Marker, useMap } from "react-leaflet";
 import { useEffect, useState } from "react";
 import type { LatLngExpression } from "leaflet";
 
+const INITIAL_POSITION: LatLngExpression = [18.5204, 73.8567];
+
 export interface IPosition {
     latitude: number;
     longitude: number;
@@ -20,7 +22,7 @@ const NewMap = ({ pos }: INewMapProps) => {
 }
 
 const LiveMap = () => {
-    const [userPosition, setUserPosition] = useState<LatLngExpression>([18.5204, 73.8567]);
+    const [userPosition, setUserPosition] = useState<LatLngExpression>(INITIAL_POSITION);
     useEffect(() => {
         if (!navigator.geolocation) {
             alert("Geolocation not supported");
@@ -51,7 +53,7 @@ const LiveMap = () => {
     return (
         <div className="absolute inset-0">
             <MapContainer
-                // center ={userPosition}
+                center={INITIAL_POSITION}
                 zoom={13}
                 className="h-[50%] w-full z-0"
             >
